@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT. JAYVERRA WORK CORP INDONESIA — Sistem Absensi</title>
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --panel:#141418;
+      --panel2:#1a1b20;
+      --line:#2a2d35;
+      --text:#f3f4f6;
+      --muted:#a7acb7;
+      --gold:#d4af37;
+      --gold2:#f3d77a;
+      --green:#1f8f55;
+      --red:#b83a3a;
+      --orange:#c57b1f;
+      --blue:#2d6cdf;
+      --gray:#667085;
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Arial,Helvetica,sans-serif;background:
+      radial-gradient(circle at top left, rgba(212,175,55,.08), transparent 25%),
+      radial-gradient(circle at bottom right, rgba(212,175,55,.05), transparent 30%),
+      var(--bg); color:var(--text)
+    }
+    .hidden{display:none !important}
+    .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .login-card,.card{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow)
+    }
+    .login-card{width:100%;max-width:520px;padding:28px}
+    .logo{
+      text-align:center; font-weight:800; letter-spacing:.6px; color:var(--gold); margin-bottom:12px
+    }
+    .sub{color:var(--muted); text-align:center; margin-bottom:22px; line-height:1.5}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .full{grid-column:1 / -1}
+    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+    input,select,textarea{
+      width:100%; padding:12px 14px; border-radius:14px; border:1px solid var(--line);
+      background:#0f1014; color:var(--text); outline:none
+    }
+    textarea{min-height:90px; resize:vertical}
+    .btn{
+      border:none; padding:12px 14px; border-radius:14px; color:#111; font-weight:700; cursor:pointer
+    }
+    .btn:hover{filter:brightness(1.03)}
+    .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+    .btn-blue{background:#8db2ff}
+    .btn-green{background:#73d6a0}
+    .btn-orange{background:#ffc987}
+    .btn-red{background:#ffb1b1}
+    .btn-dark{background:#2a2d35;color:#fff}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+    .sidebar{
+      border-right:1px solid var(--line); background:rgba(10,10,12,.9); padding:20px; position:sticky; top:0; height:100vh
+    }
+    .brand{
+      padding:18px; border-radius:20px; border:1px solid rgba(212,175,55,.2);
+      background:linear-gradient(180deg, rgba(212,175,55,.09), rgba(255,255,255,.02)); margin-bottom:20px
+    }
+    .brand h1{margin:0; font-size:20px; color:var(--gold)}
+    .brand p{margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.5}
+    .nav{display:flex;flex-direction:column;gap:8px}
+    .nav button{
+      width:100%; text-align:left; border:1px solid var(--line); background:var(--panel);
+      color:var(--text); padding:12px 14px; border-radius:14px; cursor:pointer; font-weight:700
+    }
+    .nav button.active{background:linear-gradient(180deg,var(--gold),var(--gold2)); color:#111; border:none}
+    .main{padding:22px}
+    .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+    .title h2{margin:0 0 8px; font-size:28px}
+    .title p{margin:0; color:var(--muted)}
+    .userbox{display:flex;gap:10px;align-items:center}
+    .chip{padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+    .grid{display:grid;gap:16px}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .card{padding:18px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .section-head h3{margin:0}
+    .kpi{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);background:var(--panel2);border-radius:18px}
+    .kpi b{display:block;margin-bottom:4px}
+    .muted{color:var(--muted)}
+    .badge{display:inline-block;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .green{background:rgba(31,143,85,.15); color:#7ce0a5}
+    .red{background:rgba(184,58,58,.15); color:#ffb3b3}
+    .orange{background:rgba(197,123,31,.18); color:#ffd08b}
+    .blue{background:rgba(45,108,223,.16); color:#a7c6ff}
+    .gold{background:rgba(212,175,55,.18); color:#f5d97e}
+    .gray{background:rgba(102,112,133,.18); color:#c7ceda}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px}
+    table{width:100%;border-collapse:collapse;min-width:900px}
+    th,td{padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:rgba(212,175,55,.08);text-align:left}
+    tr:hover td{background:rgba(255,255,255,.015)}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .emp-card{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+    .notice{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    @media (max-width:1100px){
+      .app{grid-template-columns:1fr}
+      .sidebar{position:static;height:auto}
+      .grid-2,.grid-3,.grid-4,.form-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="logo">PT. JAYVERRA WORK CORP INDONESIA</div>
+      <div class="sub">Sistem Absensi Terpisah<br>Terhubung ke workflow HRD dan Executive monitoring</div>
+      <div class="form-grid">
+        <div class="full">
+          <label>Username</label>
+          <input id="loginUsername" placeholder="Masukkan username">
+        </div>
+        <div class="full">
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="Masukkan password">
+        </div>
+        <div class="full row">
+          <button class="btn btn-gold" type="button" onclick="login()">Masuk ke Sistem Absensi</button>
+        </div>
+        <div class="full notice">
+          <b>Akun demo</b>
+          <div class="muted" style="margin-top:8px; line-height:1.7">
+            absensi / 123456<br>
+            danella / 123456<br>
+            cindy / 123456<br>
+            jesen / 123456
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appScreen" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>JW CORP INA</h1>
+        <p>PT. JAYVERRA WORK CORP INDONESIA<br>Sistem Absensi Terpisah</p>
+      </div>
+      <div class="nav">
+        <button id="navDashboard" class="active" onclick="setView('dashboard', this)">Dashboard Absensi</button>
+        <button id="navClock" onclick="setView('clock', this)">Clock In / Clock Out</button>
+        <button id="navRecords" onclick="setView('records', this)">Rekap Absensi</button>
+        <button id="navDanella" data-role="HRD,Owner" onclick="setView('danella', this)">Ringkasan Danella</button>
+        <button id="navCindy" data-role="Wakil Komisaris,Owner" onclick="setView('cindy', this)">Ringkasan Cindy</button>
+        <button id="navDirectory" data-role="HRD,AttendanceAdmin,Owner,Wakil Komisaris" onclick="setView('directory', this)">Database Karyawan</button>
+        <button class="btn-dark" type="button" onclick="logout()" style="margin-top:10px">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h2 id="pageTitle">Dashboard Absensi</h2>
+          <p id="pageSubtitle">Monitoring kehadiran karyawan dan rekap absensi terintegrasi.</p>
+        </div>
+        <div class="userbox">
+          <div class="chip" id="currentUserName">-</div>
+          <div class="chip" id="currentUserRole">-</div>
+        </div>
+      </div>
+
+      <section id="view-dashboard" class="grid">
+        <div class="grid grid-4">
+          <div class="kpi"><div><b>Hadir Hari Ini</b><span class="muted">Karyawan hadir</span></div><span id="kpiPresent" class="badge green">0</span></div>
+          <div class="kpi"><div><b>Telat Hari Ini</b><span class="muted">Karyawan telat</span></div><span id="kpiLate" class="badge orange">0</span></div>
+          <div class="kpi"><div><b>Belum Masuk</b><span class="muted">Belum check in</span></div><span id="kpiMissing" class="badge red">0</span></div>
+          <div class="kpi"><div><b>Record Bulan Ini</b><span class="muted">Data absensi aktif</span></div><span id="kpiMonth" class="badge blue">0</span></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="section-head"><h3>Absensi Hari Ini</h3></div>
+            <div id="todayBoard" class="grid"></div>
+          </div>
+          <div class="card">
+            <div class="section-head"><h3>Alur Koneksi</h3></div>
+            <div id="connectionBoard" class="grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-clock" class="grid hidden">
+        <div class="card">
+          <div class="section-head"><h3>Clock In / Clock Out Otomatis</h3></div>
+          <div class="form-grid">
+            <div>
+              <label>Pilih Karyawan</label>
+              <select id="clockEmployee" onchange="fillEmployeeInfo()"></select>
+            </div>
+            <div>
+              <label>Tanggal</label>
+              <input id="clockDate" type="date" onchange="fillEmployeeInfo()">
+            </div>
+            <div>
+              <label>Divisi</label>
+              <input id="clockDivision" readonly>
+            </div>
+            <div>
+              <label>Jabatan</label>
+              <input id="clockPosition" readonly>
+            </div>
+            <div>
+              <label>Status Kehadiran</label>
+              <select id="clockStatus">
+                <option>Hadir</option>
+                <option>Telat</option>
+                <option>Sakit</option>
+                <option>Izin</option>
+                <option>Cuti</option>
+                <option>Alpa</option>
+              </select>
+            </div>
+            <div>
+              <label>Jam Masuk</label>
+              <input id="clockInTime" type="time">
+            </div>
+            <div>
+              <label>Jam Keluar</label>
+              <input id="clockOutTime" type="time">
+            </div>
+            <div class="full">
+              <label>Catatan</label>
+              <textarea id="clockNotes" placeholder="Keterangan tambahan absensi"></textarea>
+            </div>
+            <div class="full row">
+              <button class="btn btn-gold" type="button" onclick="saveAttendance('in')">Clock In</button>
+              <button class="btn btn-blue" type="button" onclick="saveAttendance('out')">Clock Out</button>
+              <button class="btn btn-green" type="button" onclick="saveAttendance('full')">Simpan Full</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-records" class="grid hidden">
+        <div class="card">
+          <div class="section-head">
+            <h3>Rekap Absensi</h3>
+            <div class="row">
+              <input id="recordMonth" type="month" onchange="renderRecords()">
+              <button class="btn btn-blue" type="button" onclick="exportCSV()">Export CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Nama</th>
+                  <th>Divisi</th>
+                  <th>Jabatan</th>
+                  <th>Status</th>
+                  <th>Jam Masuk</th>
+                  <th>Jam Keluar</th>
+                  <th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-danella" class="grid hidden">
+        <div class="grid grid-3">
+          <div class="kpi"><div><b>Rekap Hadir</b><span class="muted">Bulan aktif</span></div><span id="danellaPresent" class="badge green">0</span></div>
+          <div class="kpi"><div><b>Rekap Telat</b><span class="muted">Bulan aktif</span></div><span id="danellaLate" class="badge orange">0</span></div>
+          <div class="kpi"><div><b>Sakit / Izin / Cuti</b><span class="muted">Bulan aktif</span></div><span id="danellaLeave" class="badge blue">0</span></div>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>Ringkasan HRD Danella</h3></div>
+          <div id="danellaBoard" class="grid"></div>
+        </div>
+      </section>
+
+      <section id="view-cindy" class="grid hidden">
+        <div class="grid grid-3">
+          <div class="kpi"><div><b>Total Karyawan</b><span class="muted">Database aktif</span></div><span id="cindyEmp" class="badge gold">0</span></div>
+          <div class="kpi"><div><b>Absensi Bulan Ini</b><span class="muted">Record aktif</span></div><span id="cindyMonth" class="badge blue">0</span></div>
+          <div class="kpi"><div><b>Belum Check In Hari Ini</b><span class="muted">Perlu dipantau</span></div><span id="cindyMissing" class="badge red">0</span></div>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>Ringkasan Executive Cindy</h3></div>
+          <div id="cindyBoard" class="grid"></div>
+        </div>
+      </section>
+
+      <section id="view-directory" class="grid hidden">
+        <div class="card">
+          <div class="section-head"><h3>Database Karyawan</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nama</th>
+                  <th>Divisi</th>
+                  <th>Jabatan</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="directoryTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "jwcorp_absensi_standalone_v1";
+
+    const demoUsers = {
+      absensi: {username:"absensi", displayName:"Petugas Absensi", role:"AttendanceAdmin"},
+      danella: {username:"danella", displayName:"Danella", role:"HRD"},
+      cindy: {username:"cindy", displayName:"Cindy", role:"Wakil Komisaris"},
+      jesen: {username:"jesen", displayName:"Jesen Wijaya", role:"Owner"}
+    };
+
+    const defaultEmployees = [
+      {id:"EMP001", name:"Jesen Wijaya", division:"Executive", position:"Owner", email:"jesen@jwcorp.com", employment:"Tetap"},
+      {id:"EMP002", name:"Cindy", division:"Executive", position:"Wakil Komisaris", email:"cindy@jwcorp.com", employment:"Tetap"},
+      {id:"EMP003", name:"Danella", division:"Finance & HRD", position:"Finance & HRD", email:"danella@jwcorp.com", employment:"Tetap"},
+      {id:"EMP004", name:"Bryan", division:"IT", position:"IT / System Admin", email:"bryan@jwcorp.com", employment:"Tetap"},
+      {id:"EMP005", name:"Denis", division:"Creative", position:"Graphic Designer / Brand Lead JYWA", email:"denis@jwcorp.com", employment:"Tetap"},
+      {id:"EMP006", name:"Admin JW Racing Team", division:"JW Racing Team", position:"Admin Divisi", email:"adminracing@jwcorp.com", employment:"Tetap"},
+      {id:"EMP007", name:"Admin JW Media", division:"JW Media", position:"Admin Divisi", email:"adminmedia@jwcorp.com", employment:"Tetap"},
+      {id:"EMP008", name:"Admin JYWA", division:"JYWA", position:"Admin Divisi", email:"adminjywa@jwcorp.com", employment:"Tetap"},
+      {id:"EMP009", name:"Admin Makan Berkah ProjectID", division:"Makan Berkah ProjectID", position:"Admin Divisi", email:"adminmakanberkah@jwcorp.com", employment:"Tetap"}
+    ];
+
+    let state = { employees: [], attendance: {}, auditLogs: [] };
+    let currentUser = null;
+
+    const today = () => new Date().toISOString().slice(0,10);
+    const currentMonth = () => today().slice(0,7);
+    const fmtDate = (s) => {
+      const str = String(s || "");
+      if (!str) return "-";
+      const d = new Date(str + "T00:00:00");
+      if (isNaN(d.getTime())) return str;
+      return d.toLocaleDateString("id-ID");
+    };
+    const badgeCls = (status) => {
+      if(status==="Hadir") return "green";
+      if(status==="Telat") return "orange";
+      if(status==="Sakit" || status==="Izin" || status==="Cuti") return "blue";
+      if(status==="Alpa") return "red";
+      return "gray";
+    };
+    const getNowTimeString = () => {
+      const d = new Date();
+      return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+    };
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw){
+          const parsed = JSON.parse(raw);
+          state.employees = parsed.employees || defaultEmployees.slice();
+          state.attendance = parsed.attendance || {};
+          state.auditLogs = parsed.auditLogs || [];
+        }else{
+          state.employees = defaultEmployees.slice();
+          state.attendance = {};
+          state.auditLogs = [];
+          saveState();
+        }
+      }catch(e){
+        state.employees = defaultEmployees.slice();
+        state.attendance = {};
+        state.auditLogs = [];
+      }
+    }
+
+    function saveState(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addAudit(action, detail){
+      state.auditLogs.unshift({
+        ts: new Date().toLocaleString("id-ID"),
+        user: currentUser?.displayName || "-",
+        action, detail
+      });
+      state.auditLogs = state.auditLogs.slice(0, 200);
+      saveState();
+    }
+
+    function login(){
+      const username = (document.getElementById("loginUsername").value || "").trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value || "";
+      if(password !== "123456" || !demoUsers[username]){
+        alert("Username atau password salah.");
+        return;
+      }
+      currentUser = demoUsers[username];
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      document.getElementById("currentUserName").textContent = currentUser.displayName;
+      document.getElementById("currentUserRole").textContent = currentUser.role;
+      applyRoleAccess();
+      renderAll();
+    }
+
+    function logout(){
+      currentUser = null;
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginPassword").value = "";
+    }
+
+    function getNavButtonById(id){
+      return document.getElementById(id);
+    }
+
+    function setView(view, btn){
+      const titles = {
+        dashboard:["Dashboard Absensi","Monitoring kehadiran karyawan dan rekap absensi terintegrasi."],
+        clock:["Clock In / Clock Out","Input absensi dari database karyawan secara otomatis."],
+        records:["Rekap Absensi","Riwayat absensi harian dan bulanan."],
+        danella:["Ringkasan Danella","Rekap absensi untuk kebutuhan HRD dan payroll."],
+        cindy:["Ringkasan Cindy","Rekap eksekutif untuk monitoring operasional."],
+        directory:["Database Karyawan","Daftar karyawan untuk sistem absensi."]
+      };
+      document.querySelectorAll("section[id^='view-']").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById("view-"+view)?.classList.remove("hidden");
+      document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+      if(btn) btn.classList.add("active");
+      document.getElementById("pageTitle").textContent = titles[view][0];
+      document.getElementById("pageSubtitle").textContent = titles[view][1];
+    }
+
+    function applyRoleAccess(){
+      const role = currentUser.role;
+      const allowed = {
+        AttendanceAdmin: ["navDashboard","navClock","navRecords","navDirectory"],
+        HRD: ["navDashboard","navRecords","navDanella","navDirectory"],
+        "Wakil Komisaris": ["navDashboard","navRecords","navCindy","navDirectory"],
+        Owner: ["navDashboard","navClock","navRecords","navDanella","navCindy","navDirectory"]
+      }[role] || ["navDashboard"];
+
+      ["navDashboard","navClock","navRecords","navDanella","navCindy","navDirectory"].forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.classList.toggle("hidden", !allowed.includes(id));
+      });
+
+      if(role==="AttendanceAdmin") setView("dashboard", getNavButtonById("navDashboard"));
+      if(role==="HRD") setView("danella", getNavButtonById("navDanella"));
+      if(role==="Wakil Komisaris") setView("cindy", getNavButtonById("navCindy"));
+      if(role==="Owner") setView("dashboard", getNavButtonById("navDashboard"));
+    }
+
+    function populateEmployeeSelect(){
+      const sel = document.getElementById("clockEmployee");
+      if(!sel) return;
+      sel.innerHTML = '<option value="">Pilih Karyawan</option>' + state.employees
+        .map(emp => `<option value="${emp.id}">${emp.name} — ${emp.division}</option>`)
+        .join("");
+      const dateEl = document.getElementById("clockDate");
+      if(dateEl && !dateEl.value) dateEl.value = today();
+      const monthEl = document.getElementById("recordMonth");
+      if(monthEl && !monthEl.value) monthEl.value = currentMonth();
+    }
+
+    function fillEmployeeInfo(){
+      const empId = document.getElementById("clockEmployee")?.value || "";
+      const emp = state.employees.find(e => e.id === empId);
+      document.getElementById("clockDivision").value = emp?.division || "";
+      document.getElementById("clockPosition").value = emp?.position || "";
+      const dateVal = document.getElementById("clockDate").value || today();
+      const rec = (state.attendance[dateVal] || {})[empId] || {};
+      document.getElementById("clockStatus").value = rec.status || "Hadir";
+      document.getElementById("clockInTime").value = rec.checkIn || "";
+      document.getElementById("clockOutTime").value = rec.checkOut || "";
+      document.getElementById("clockNotes").value = rec.notes || "";
+    }
+
+    function saveAttendance(mode){
+      if(!["AttendanceAdmin","Owner"].includes(currentUser.role)){
+        alert("Akses ditolak untuk role ini.");
+        return;
+      }
+      const empId = document.getElementById("clockEmployee").value || "";
+      const dateVal = document.getElementById("clockDate").value || today();
+      if(!empId){
+        alert("Pilih karyawan terlebih dahulu.");
+        return;
+      }
+      const emp = state.employees.find(e => e.id === empId);
+      if(!state.attendance[dateVal]) state.attendance[dateVal] = {};
+      const existing = state.attendance[dateVal][empId] || {};
+
+      const payload = {
+        employeeId: empId,
+        employeeName: emp?.name || empId,
+        division: emp?.division || "",
+        position: emp?.position || "",
+        status: document.getElementById("clockStatus").value || "Hadir",
+        checkIn: existing.checkIn || "",
+        checkOut: existing.checkOut || "",
+        notes: document.getElementById("clockNotes").value || ""
+      };
+
+      if(mode==="in"){
+        payload.checkIn = document.getElementById("clockInTime").value || getNowTimeString();
+      }else if(mode==="out"){
+        payload.checkOut = document.getElementById("clockOutTime").value || getNowTimeString();
+      }else{
+        payload.checkIn = document.getElementById("clockInTime").value || existing.checkIn || "";
+        payload.checkOut = document.getElementById("clockOutTime").value || existing.checkOut || "";
+      }
+
+      state.attendance[dateVal][empId] = payload;
+      addAudit("Update Attendance", `${payload.employeeName} / ${dateVal} / ${payload.status}`);
+      renderAll();
+      alert(`Absensi ${payload.employeeName} berhasil disimpan.`);
+    }
+
+    function renderDashboard(){
+      populateEmployeeSelect();
+
+      const dateVal = today();
+      const dayData = state.attendance[dateVal] || {};
+      let present=0, late=0, missing=0;
+      state.employees.forEach(emp=>{
+        const rec=dayData[emp.id];
+        if(rec){
+          if(rec.status==="Hadir") present++;
+          if(rec.status==="Telat") late++;
+        }else{
+          missing++;
+        }
+      });
+
+      let monthCount=0;
+      Object.keys(state.attendance).forEach(d=>{
+        if(d.startsWith(currentMonth())) monthCount += Object.keys(state.attendance[d] || {}).length;
+      });
+
+      document.getElementById("kpiPresent").textContent = present;
+      document.getElementById("kpiLate").textContent = late;
+      document.getElementById("kpiMissing").textContent = missing;
+      document.getElementById("kpiMonth").textContent = monthCount;
+
+      const board = document.getElementById("todayBoard");
+      board.innerHTML = "";
+      state.employees.forEach(emp=>{
+        const rec = dayData[emp.id];
+        const div = document.createElement("div");
+        div.className = "emp-card";
+        div.innerHTML = `<div><b>${emp.name}</b><div class="muted">${emp.position} • ${emp.division}</div><div class="muted">${rec ? rec.status : "Belum check in"} • ${rec?.checkIn || "-"} / ${rec?.checkOut || "-"}</div></div><span class="badge ${rec ? badgeCls(rec.status) : "gray"}">${rec ? rec.status : "Pending"}</span>`;
+        board.appendChild(div);
+      });
+
+      const connection = document.getElementById("connectionBoard");
+      connection.innerHTML = "";
+      [
+        ["Database Karyawan Aktif", `${state.employees.length} karyawan tersedia untuk clock in / clock out.`],
+        ["Terhubung ke Danella", "Ringkasan HRD membaca absensi bulanan untuk monitoring dan payroll."],
+        ["Terhubung ke Cindy", "Ringkasan executive membaca status operasional absensi."],
+        ["User Absensi Khusus", "Petugas absensi fokus input, koreksi, dan export absensi."]
+      ].forEach(([title,desc])=>{
+        const div = document.createElement("div");
+        div.className = "emp-card";
+        div.innerHTML = `<div><b>${title}</b><div class="muted">${desc}</div></div><span class="badge blue">Connected</span>`;
+        connection.appendChild(div);
+      });
+    }
+
+    function renderRecords(){
+      const month = document.getElementById("recordMonth").value || currentMonth();
+      const tbody = document.getElementById("recordsTable");
+      tbody.innerHTML = "";
+      Object.keys(state.attendance).sort().reverse().forEach(date=>{
+        if(!date.startsWith(month)) return;
+        const daily = state.attendance[date] || {};
+        state.employees.forEach(emp=>{
+          const rec = daily[emp.id];
+          if(!rec) return;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${fmtDate(date)}</td><td>${emp.name}</td><td>${emp.division}</td><td>${emp.position}</td><td><span class="badge ${badgeCls(rec.status)}">${rec.status}</span></td><td>${rec.checkIn || "-"}</td><td>${rec.checkOut || "-"}</td><td>${rec.notes || "-"}</td>`;
+          tbody.appendChild(tr);
+        });
+      });
+      if(!tbody.innerHTML) tbody.innerHTML = '<tr><td colspan="8" class="muted">Belum ada data absensi pada periode ini.</td></tr>';
+    }
+
+    function renderDanella(){
+      const board = document.getElementById("danellaBoard");
+      if(!board) return;
+      board.innerHTML = "";
+      let present=0, late=0, leave=0;
+      Object.entries(state.attendance).forEach(([date, daily])=>{
+        if(!date.startsWith(currentMonth())) return;
+        Object.values(daily).forEach(rec=>{
+          if(rec.status==="Hadir") present++;
+          else if(rec.status==="Telat") late++;
+          else if(["Sakit","Izin","Cuti"].includes(rec.status)) leave++;
+        });
+      });
+      document.getElementById("danellaPresent").textContent = present;
+      document.getElementById("danellaLate").textContent = late;
+      document.getElementById("danellaLeave").textContent = leave;
+
+      [
+        ["Rekap hadir bulan ini", `${present} record hadir.`],
+        ["Rekap telat bulan ini", `${late} record telat.`],
+        ["Sakit / Izin / Cuti", `${leave} record.`],
+        ["Koneksi Payroll", "Data absensi ini bisa dijadikan dasar rekap payroll dan evaluasi."]
+      ].forEach(([title,desc])=>{
+        const div = document.createElement("div");
+        div.className = "emp-card";
+        div.innerHTML = `<div><b>${title}</b><div class="muted">${desc}</div></div><span class="badge gold">HRD</span>`;
+        board.appendChild(div);
+      });
+    }
+
+    function renderCindy(){
+      const board = document.getElementById("cindyBoard");
+      if(!board) return;
+      board.innerHTML = "";
+      document.getElementById("cindyEmp").textContent = state.employees.length;
+
+      let monthCount=0;
+      let missing=0;
+      Object.keys(state.attendance).forEach(d=>{
+        if(d.startsWith(currentMonth())) monthCount += Object.keys(state.attendance[d] || {}).length;
+      });
+      const dayData = state.attendance[today()] || {};
+      state.employees.forEach(emp=>{
+        if(!dayData[emp.id]) missing++;
+      });
+
+      document.getElementById("cindyMonth").textContent = monthCount;
+      document.getElementById("cindyMissing").textContent = missing;
+
+      [
+        ["Total database karyawan", `${state.employees.length} karyawan aktif di sistem absensi.`],
+        ["Total record bulan ini", `${monthCount} record absensi terbaca.`],
+        ["Belum check in hari ini", `${missing} karyawan perlu dipantau.`],
+        ["Executive visibility", "Ringkasan ini untuk monitoring operasional kehadiran perusahaan."]
+      ].forEach(([title,desc])=>{
+        const div = document.createElement("div");
+        div.className = "emp-card";
+        div.innerHTML = `<div><b>${title}</b><div class="muted">${desc}</div></div><span class="badge blue">Executive</span>`;
+        board.appendChild(div);
+      });
+    }
+
+    function renderDirectory(){
+      const tbody = document.getElementById("directoryTable");
+      tbody.innerHTML = "";
+      state.employees.forEach(emp=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${emp.id}</td><td>${emp.name}</td><td>${emp.division}</td><td>${emp.position}</td><td>${emp.email || "-"}</td><td>${emp.employment || "-"}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportCSV(){
+      const month = document.getElementById("recordMonth").value || currentMonth();
+      const rows = [["Tanggal","Nama","Divisi","Jabatan","Status","Jam Masuk","Jam Keluar","Catatan"]];
+      Object.keys(state.attendance).sort().forEach(date=>{
+        if(!date.startsWith(month)) return;
+        const daily = state.attendance[date] || {};
+        state.employees.forEach(emp=>{
+          const rec = daily[emp.id];
+          if(!rec) return;
+          rows.push([date, emp.name, emp.division, emp.position, rec.status || "", rec.checkIn || "", rec.checkOut || "", rec.notes || ""]);
+        });
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `rekap-absensi-${month}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll(){
+      renderDashboard();
+      renderRecords();
+      renderDanella();
+      renderCindy();
+      renderDirectory();
+      fillEmployeeInfo();
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
